@@ -1,4 +1,5 @@
 #include "Matrix.h"
+#include <cmath>
 
 Matrix4x4 Matrix::Add(const Matrix4x4& m1, const Matrix4x4& m2) {
 	Matrix4x4 result{};
@@ -174,4 +175,112 @@ Matrix4x4 Matrix::MakeIdentity4x4() {
 	}
 
 	return result;
+}
+
+Matrix4x4 Matrix::MakeTranslateMatrix(const Vector3& translate) {
+	Matrix4x4 translateMatrix = { 0 };
+	for (int i = 0; i < 4; i++) {
+		translateMatrix.m[i][i] = 1;
+	}
+
+	translateMatrix.m[3][0] = translate.x;
+	translateMatrix.m[3][1] = translate.y;
+	translateMatrix.m[3][2] = translate.z;
+
+	return translateMatrix;
+}
+
+Matrix4x4 Matrix::MakeScaleMatrix(const Vector3& scale){
+	Matrix4x4 scaleMatrix = { 0 };
+	scaleMatrix.m[0][0] = scale.x;
+	scaleMatrix.m[1][1] = scale.y;
+	scaleMatrix.m[2][2] = scale.z;
+	scaleMatrix.m[3][3] = 1.0f;
+
+	return scaleMatrix;
+}
+
+Vector3 Matrix::Transform(const Vector3& vector, const Matrix4x4& matrix) {
+	Vector3 result;
+
+	result.x =
+		vector.x * matrix.m[0][0] +
+		vector.y * matrix.m[1][0] +
+		vector.z * matrix.m[2][0] +
+		1.0f * matrix.m[3][0];
+
+	result.y =
+		vector.x * matrix.m[0][1] +
+		vector.y * matrix.m[1][1] +
+		vector.z * matrix.m[2][1] +
+		1.0f * matrix.m[3][1];
+
+	result.z =
+		vector.x * matrix.m[0][2] +
+		vector.y * matrix.m[1][2] +
+		vector.z * matrix.m[2][2] +
+		1.0f * matrix.m[3][2];
+
+	float w =
+		vector.x * matrix.m[0][3] +
+		vector.y * matrix.m[1][3] +
+		vector.z * matrix.m[2][3] +
+		1.0f * matrix.m[3][3];
+
+	result.x /= w;
+	result.y /= w;
+	result.z /= w;
+
+	return result;
+}
+
+Matrix4x4 Matrix::MakeRotateXMatrix(float radian) {
+	Matrix4x4 result{};
+
+	result.m[0][0] = 1.0f;
+	result.m[1][1] = std::cos(radian);
+	result.m[1][2] = std::sin(radian);
+	result.m[2][1] = -std::sin(radian);
+	result.m[2][2] = std::cos(radian);
+	result.m[3][3] = 1.0f;
+
+	return result;
+}
+Matrix4x4 Matrix::MakeRotateYMatrix(float radian) {
+	Matrix4x4 result{};
+
+	result.m[0][0] = std::cos(radian);
+	result.m[0][2] = -std::sin(radian);
+	result.m[1][1] = 1.0f;
+	result.m[2][0] = std::sin(radian);
+	result.m[2][2] = std::cos(radian);
+	result.m[3][3] = 1.0f;
+
+	return result;
+}
+Matrix4x4 Matrix::MakeRotateZMatrix(float radian) {
+	Matrix4x4 result{};
+
+	result.m[0][0] = std::cos(radian);
+	result.m[0][1] = std::sin(radian);
+	result.m[1][0] = -std::sin(radian);
+	result.m[1][1] = std::cos(radian);
+	result.m[2][2] = 1.0f;
+	result.m[3][3] = 1.0f;
+
+	return result;
+}
+
+Matrix4x4 Matrix::MakeAffineMatrix(const Vector3& scale, const Vector3& rotate, const Vector3& translate) {
+	Matrix4x4 scaleMatrix = Matrix::MakeScaleMatrix(scale);
+	Matrix4x4 rotateXMatrix = Matrix::MakeRotateXMatrix(rotate.x);
+	Matrix4x4 rotateYMatrix = Matrix::MakeRotateYMatrix(rotate.y);
+	Matrix4x4 rotateZMatrix = Matrix::MakeRotateZMatrix(rotate.z);
+	Matrix4x4 translateMatrix = Matrix::MakeTranslateMatrix(translate);
+
+	Matrix4x4 rotateMatrix = Matrix::Multiply(Matrix::Multiply(rotateXMatrix, rotateYMatrix), rotateZMatrix);
+
+	Matrix4x4 affineMatrix = Matrix::Multiply(Matrix::Multiply(scaleMatrix, rotateMatrix), translateMatrix);
+
+	return affineMatrix;
 }
