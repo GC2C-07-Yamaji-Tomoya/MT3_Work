@@ -25,5 +25,14 @@ public:
 	static Matrix4x4 MakeRotateYMatrix(float radian);
 	static Matrix4x4 MakeRotateZMatrix(float radian);
 	static Matrix4x4 MakeAffineMatrix(const Vector3& scale, const Vector3& rotate, const Vector3& translate);
+	static Matrix4x4 MakePerspectiveFovMatrix(float fovY, float aspectRatio, float nearClip, float farClip);
+	static Matrix4x4 MakeOrthographicMatrix(float left, float right, float bottom, float top, float nearClip, float farClip);
+	static Matrix4x4 MakeViewportMatrix(float left, float right, float bottom, float top, float minDepth, float maxDepth);
+
+
+
+
+
+
 };
 
