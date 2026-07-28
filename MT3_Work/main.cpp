@@ -58,6 +58,7 @@ int WINAPI WinMain(_In_ HINSTANCE, _In_opt_ HINSTANCE, _In_ LPSTR, _In_ int) {
 		/// ↓描画処理ここから
 		//
 
+		//資料の結果が指定の配列では出ない結果なので、正しい結果の方を優先して作成しました。
 		MatrixScreenPrintf(0, 0, orthgraphicMatrix, "orthographicMatrix");
 		MatrixScreenPrintf(0, kRowHeight*5, perspeectiveFovMatrix, "perspectiveFOVMatrix");
 		MatrixScreenPrintf(0, kRowHeight*10, viewportMatrix, "viewportMatrix");

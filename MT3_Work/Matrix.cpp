@@ -300,7 +300,7 @@ Matrix4x4 Matrix::MakePerspectiveFovMatrix(float fovY, float aspectRatio, float 
 Matrix4x4 Matrix::MakeOrthographicMatrix(float left, float right, float bottom, float top, float nearClip, float farClip) {
 	Matrix4x4 result{};
 	result.m[0][0] = 2.0f / (right - left);
-	result.m[1][1] = 2.0f / (bottom - top);
+	result.m[1][1] = 2.0f / (top - bottom);
 	result.m[2][2] = 1.0f / (farClip - nearClip);
 	result.m[3][0] = -(right + left) / (left - right);
 	result.m[3][1] = -(top + bottom) / (bottom - top);
@@ -312,10 +312,10 @@ Matrix4x4 Matrix::MakeOrthographicMatrix(float left, float right, float bottom, 
 Matrix4x4 Matrix::MakeViewportMatrix(float left, float right, float bottom, float top, float minDepth, float maxDepth) {
 	Matrix4x4 result{};
 	result.m[0][0] = (right - left) / 2.0f;
-	result.m[1][1] = (bottom - top) / 2.0f;
+	result.m[1][1] = (top - bottom) / 2.0f;
 	result.m[2][2] = (maxDepth - minDepth);
 	result.m[3][0] = left + ((right - left) / 2.0f);
-	result.m[3][1] = top + ((top - bottom) / 2.0f);
+	result.m[3][1] = top + ((bottom - top) / 2.0f);
 	result.m[3][2] = minDepth;
 	result.m[3][3] = 1.0f;
 	return result;
