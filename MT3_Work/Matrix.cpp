@@ -1,5 +1,4 @@
 #include "Matrix.h"
-#include <cmath>
 
 Matrix4x4 Matrix::Add(const Matrix4x4& m1, const Matrix4x4& m2) {
 	Matrix4x4 result{};
@@ -16,7 +15,7 @@ Matrix4x4 Matrix::Subtract(const Matrix4x4& m1, const Matrix4x4& m2) {
 	Matrix4x4 result{};
 
 	for (int i = 0; i < 4; i++) {
-		for (int j = 0; j < 4; j++){
+		for (int j = 0; j < 4; j++) {
 			result.m[i][j] = m1.m[i][j] - m2.m[i][j];
 		}
 	}
@@ -159,7 +158,7 @@ Matrix4x4 Matrix::Transpose(const Matrix4x4& m) {
 	Matrix4x4 result{};
 
 	for (int i = 0; i < 4; i++) {
-		for (int j = 0; j < 4; j++){
+		for (int j = 0; j < 4; j++) {
 			result.m[i][j] = m.m[j][i];
 		}
 	}

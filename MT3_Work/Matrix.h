@@ -1,16 +1,10 @@
 #pragma once
 
-struct Vector3 {
-	float x;
-	float y;
-	float z;
-};
-
-struct Matrix4x4{
+struct Matrix4x4 {
 	float m[4][4];
 };
 
-class Matrix{
+class Matrix {
 public:
 	static Matrix4x4 Add(const Matrix4x4& m1, const Matrix4x4& m2);
 	static Matrix4x4 Subtract(const Matrix4x4& m1, const Matrix4x4& m2);
