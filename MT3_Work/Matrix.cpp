@@ -1,4 +1,5 @@
 #include "Matrix.h"
+#include <cmath>
 
 Matrix4x4 Matrix::Add(const Matrix4x4& m1, const Matrix4x4& m2) {
 	Matrix4x4 result{};
